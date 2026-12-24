@@ -73,10 +73,12 @@ const baseUrl = 'https://www.lego.com/de-de/service/building-instructions/';
     // PDF-Dokument-Links suchen
     console.log('  "documents": [');
     let i = 0;
-    // Sucht nach allen Links, die auf ein PDF in den product-assets verweisen
+    // Sucht nach allen Links, die auf eine Anleitungs-PDF verweisen (neuer Asset-Host oder alte product-assets)
     document.querySelectorAll('a')
         .forEach(function (element) {
-            if (element.href.slice(-4) === '.pdf' && element.href.indexOf('product-assets') > -1) {
+            const isManual = element.href.startsWith('https://assets.prod.dbix.i.lego.com/pdf/')
+                || element.href.indexOf('product-assets') > -1;
+            if (element.href.slice(-4) === '.pdf' && isManual) {
                 console.log('    ' + (i++ > 0 ? ',' : '') + '"' + element.href + '"');
             }
         });
